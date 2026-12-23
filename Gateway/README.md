@@ -14,14 +14,14 @@ pip install -r requirements.txt
 
 ### 2. 🔑 Configure Adafruit IO
 
-Create an Adafruit IO account and update the API key in `modules/config.py`.
+Create an Adafruit IO account and set `ADAFRUIT_USERNAME`, `ADAFRUIT_KEY` and `ACCESS_KEY_PICOVOICE` as environment variables.
 
 ### 3. 🚀 Run the Application
 
 Execute the main script:
 
 ```bash
-python main2.py
+python main.py
 ```
 
 ### 4. 🤖 Face Recognition Setup (Optional)

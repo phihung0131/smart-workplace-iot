@@ -82,8 +82,8 @@ backend/
    DB_URI=your_mongodb_uri
    DB_NAME=your_db_name
    DB_USER=your_db_user
-   DB_PASS=REDACTED
-   JWT_SECRET=REDACTED
+   DB_PASS=your_db_password
+   JWT_SECRET=your_jwt_secret
    ```
 
 4. Start the development server:

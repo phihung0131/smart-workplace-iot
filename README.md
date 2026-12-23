@@ -1,99 +1,34 @@
-﻿# 🏢 Smart Workplace IoT System
+# Smart Workplace IoT
 
-A comprehensive IoT system for smart workplace management, featuring environmental monitoring, voice control, face recognition, and automated device control.
+An IoT system that monitors a workspace and controls its devices: sensor readings, automatic light and fan control, voice commands and face recognition. University project, 2024.
 
-## 🚀 Video Preview
+[![Video demo](https://img.youtube.com/vi/6lYAaqe93vk/0.jpg)](https://youtu.be/6lYAaqe93vk)
 
-[![Project Demo](https://img.youtube.com/vi/6lYAaqe93vk/0.jpg)](https://youtu.be/6lYAaqe93vk)
+## Architecture
 
-## 📂 Project Structure
+| Part | Stack | Role |
+|---|---|---|
+| [`Gateway/`](Gateway) | Python 3.9, PyTorch, OpenCV | Reads sensors, recognizes faces, handles voice commands, syncs with Adafruit IO |
+| [`Backend/`](Backend) | Node.js, Express, MongoDB, MQTT, Socket.IO | REST API, sensor history, device state, realtime updates |
+| [`Frontend/`](Frontend) | React, Redux, Recharts | Dashboard, device control, usage history |
 
-The project consists of three main components:
+The full project report is in [`docs/report.pdf`](docs/report.pdf).
 
-### 1. 🌐 Gateway (Python)
-- Handles sensor data processing
-- Manages face recognition
-- Controls voice assistant
-- Communicates with Adafruit IO
-- Manages device automation
+## Run locally
 
-### 2. ⚙️ Backend (Node.js)
-- RESTful API server
-- Data management
-- Business logic implementation
-- Device state management
+You need Node.js, Python 3.9, MongoDB and an [Adafruit IO](https://io.adafruit.com) account.
 
-### 3. 🎨 Frontend (React)
-- User interface for system control
-- Real-time data visualization
-- Device status monitoring
-- User settings management
+```sh
+# Backend
+cd Backend && cp .env.example .env && npm install && npm run dev
 
-## 🛠️ Setup Instructions
+# Frontend
+cd Frontend && cp .env.example .env && npm install && npm start
 
-### Gateway Setup
-1. Install Python 3.9.x
-2. Navigate to the Gateway directory
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Configure Adafruit IO credentials in `config.py`
-5. Set up face recognition (optional):
-   - Create a folder in `known_faces` with the username
-   - Add photos to the folder
-   - Delete existing `known_faces_embeddings.pkl` if present
+# Gateway
+cd Gateway && pip install -r requirements.txt
+export ADAFRUIT_USERNAME=... ADAFRUIT_KEY=... ACCESS_KEY_PICOVOICE=...
+python main.py
+```
 
-### Backend Setup
-1. Navigate to the Backend directory
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Configure environment variables in `.env`
-4. Start the server:
-   ```bash
-   npm start
-   ```
-
-### Frontend Setup
-1. Navigate to the Frontend directory
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Configure environment variables in `.env`
-4. Start the development server:
-   ```bash
-   npm start
-   ```
-
-## 🌟 Features
-
-### Environmental Monitoring
-- 🌡️ Temperature sensing
-- 💧 Humidity monitoring
-- 💡 Light level detection
-
-### Smart Device Control
-- 🎤 Voice command support
-- 🛠️ Automated device management
-- 📱 Remote control capabilities
-
-### Security
-- 👤 Face recognition
-- 🚶 User presence detection
-- 🔒 Authentication system
-
-### Automation
-- ⚙️ Environment optimization
-- 📈 Work pattern recognition
-- ⏰ Smart device scheduling
-
-## 📋 System Requirements
-- Python 3.9.x (Gateway)
-- Node.js 14+ (Backend)
-- React 17+ (Frontend)
-- Compatible IoT sensors and devices
-- Webcam for face recognition
-- Microphone for voice commands
+For face recognition, put photos in `Gateway/known_faces/<name>/`. That folder is ignored by git, so photos stay on your machine.
